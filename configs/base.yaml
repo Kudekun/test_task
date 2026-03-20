@@ -1,0 +1,77 @@
+random_seed: 42
+
+input:
+  required_columns:
+    - trackName
+    - overview
+    - features
+  optional_columns:
+    - description
+    - screenshotUrls
+
+text:
+  description_max_chars: 500
+  overview_max_chars: 800
+  features_max_items: 20
+  min_text_length: 20
+
+embeddings:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  batch_size: 64
+  normalize: true
+  fallback_vectorizer_max_features: 5000
+
+dimensionality_reduction:
+  enabled: true
+  n_neighbors: 15
+  n_components: 15
+  min_dist: 0.0
+  metric: cosine
+
+clustering:
+  min_cluster_size: 4
+  min_samples: 2
+  metric: euclidean
+  cluster_selection_method: eom
+
+refinement:
+  merge_small_clusters: true
+  small_cluster_max_size: 3
+  merge_similarity_threshold: 0.86
+  split_large_clusters: true
+  split_cluster_min_size: 6
+  split_low_cohesion_threshold: 0.62
+  force_split_cluster_min_size: 32
+  target_max_cluster_size: 24
+  split_min_coverage_ratio: 0.55
+  split_min_cohesion_gain: 0.01
+  split_max_dominant_share: 0.85
+  split_passes: 3
+
+labeling:
+  top_terms: 6
+  max_name_words: 4
+  description_sentences: 2
+
+quality:
+  max_cluster_size_for_auto_accept: 25
+  min_cluster_cohesion_for_auto_accept: 0.58
+  min_nearest_cluster_distance_for_auto_accept: 0.08
+  max_generic_terms: 1
+  manual_review_clusters: 20
+
+visualization:
+  enabled: true
+  projection_method: umap
+  n_components: 2
+
+output:
+  output_dir: data/outputs
+  assignments_filename: app_assignments.csv
+  detailed_assignments_filename: app_assignments_detailed.csv
+  subniches_filename: subniches.json
+  cluster_summary_filename: cluster_summary.csv
+  cluster_quality_filename: cluster_quality.csv
+  manual_review_filename: manual_review.csv
+  projection_filename: embedding_projection.csv
+  figure_path: reports/figures/clusters.html

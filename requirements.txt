@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.2
+pydantic>=2.6
+PyYAML>=6.0.1
+scikit-learn>=1.4
+plotly>=5.20
+sentence-transformers>=2.6
+umap-learn>=0.5.5
+hdbscan>=0.8.33
+pytest>=8.1
